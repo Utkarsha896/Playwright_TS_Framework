@@ -19,7 +19,7 @@ export class checkoutpage{
 
 
     constructor(page:Page){
-        this.checkoutPageTitle = page.locator('[data-test="checkout-info-container"]');
+       this.checkoutPageTitle = page.locator('.title');
         this.firstName = page.locator("#first-name");
         this.LastName = page.locator('#last-name');
         this.zipcode = page.locator('#postal-code');
@@ -36,7 +36,7 @@ export class checkoutpage{
     }
 
     async VerifyCheckoutPage(){
-        await this.checkoutPageTitle.waitFor({state : 'visible'});
+        await this.checkoutPageTitle.waitFor({state:'visible'});
         expect (this.checkoutPageTitle).toHaveText('Checkout: Your Information');
         
     }
@@ -86,6 +86,11 @@ export class checkoutpage{
         await expect(this.overviewproductName).toHaveText(expectedProductName);
 
  }
+     async verifyOveriviewProductprice(expectedPrice:string){
+      // const itempricetxt = this.itemprice.innerText();
+        await expect( this.itemprice).toContainText(expectedPrice);
+     }
+
 
     async verifyPriceTotal(){
 
@@ -106,8 +111,6 @@ export class checkoutpage{
 
             expect(actualTotal).toBeCloseTo(expectedTotal,2);
     }
-
-    
 
 
 }
