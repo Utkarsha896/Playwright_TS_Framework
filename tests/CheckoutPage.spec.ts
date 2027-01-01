@@ -135,5 +135,59 @@ test('tc_chkout_05 Verify price total calculation',async({page})=>{
     const cartpage = new CartPage(page);
     const checkoutPage = new checkoutpage(page);
 
-    await 
+    //login
+    await loginpage.navigate();
+    await loginpage.login(ENV.username,ENV.password);
+     
+    //add product to cart
+    await inventorypage.addProductToCart('Sauce Labs Backpack');
+    //nvigate to product 
+    await inventorypage.goToCart();
+    //proceed to checkout
+    await cartpage.ProceedToCheckout();
+
+    // fill information
+    await checkoutPage.fillCustomerInformation('utk','patil','411022');
+
+    //click on continue
+    await checkoutPage.continueToOverview();
+
+    //verify price total
+    await checkoutPage.verifyPriceTotal();
+//console.log(page.locator('[data-test="total-label"]'));
+
 })
+ test('tc_chkout_06 Verify successful order completion',async({page})=>{
+
+    const loginpage = new LoginPage (page);
+    const  inventorypage = new InventoryPage(page);
+    const cartpage = new CartPage(page);
+    const checkoutPage = new checkoutpage(page);
+
+    // login page
+    await  loginpage.navigate();
+    await loginpage.login(ENV.username,ENV.password);
+
+     //navigate to addto product
+    await inventorypage.addProductToCart('Sauce Labs Backpack');
+    await inventorypage.goToCart();
+
+    //proceed to checkout
+    await cartpage.ProceedToCheckout();
+
+    //fill customer  information
+     await checkoutPage.fillCustomerInformation('utkarsha','patil','411033');
+
+     //click on continue button
+     await checkoutPage.continueToOverview();
+ 
+     //click on finish button
+     await checkoutPage.finishButtonClick();
+     await checkoutPage.VerifyFinishPage();
+     await checkoutPage.Clickonpdfbtn();
+
+    // verify pdf file name
+    await checkoutPage.verifyPDFFileName();
+
+
+ })

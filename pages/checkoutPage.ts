@@ -33,6 +33,7 @@ export class checkoutpage{
         this.itemprice = page.locator('[data-test="subtotal-label"]');
         this.Tax = page.locator('[data-test="tax-label"]');
         this.Totalprice =page.locator('[data-test="total-label"]');
+        this.page = page;
     }
 
     async VerifyCheckoutPage(){
@@ -40,7 +41,6 @@ export class checkoutpage{
         expect (this.checkoutPageTitle).toHaveText('Checkout: Your Information');
         
     }
-
 
     async fillCustomerInformation( firstName:string,
         LastName:string,
@@ -73,13 +73,16 @@ export class checkoutpage{
         await this.generatepdforder.click();
     }
 
-    async VerifyPDFfileName(){
-        const downloadPromis = this.page.waitForEvent('download');
-        await this.generatepdforder.click();
-        const download = await downloadPromis;
-        await expect(download.suggestedFilename()).toContain('swag-labs-order');
+   async verifyPDFFileName() {
+    const downloadPromise = this.page.waitForEvent('download');
 
-    }
+    await this.generatepdforder.click();
+
+    const download = await downloadPromise;
+
+    await expect(download.suggestedFilename())
+        .toContain('swag-labs-order');
+}
 
     async verifyOverviewProductName(expectedProductName: string){
 
@@ -111,6 +114,4 @@ export class checkoutpage{
 
             expect(actualTotal).toBeCloseTo(expectedTotal,2);
     }
-
-
 }
