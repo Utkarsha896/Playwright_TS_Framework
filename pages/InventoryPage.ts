@@ -5,6 +5,7 @@ export class InventoryPage {
     readonly pageTitle: Locator;
     readonly productList: Locator;
     readonly cartIcon: Locator;
+    readonly sortmenu : Locator;
 
 
 constructor(page:Page){
@@ -12,7 +13,8 @@ constructor(page:Page){
 
      this.pageTitle = page.locator('.title');
      this.productList = page.locator('.inventory_list');
-     this.cartIcon = page.locator ('.shopping_cart_link')
+     this.cartIcon = page.locator ('.shopping_cart_link');
+     this.sortmenu = page.locator('.product_sort_container');
 }
 
 //const inventorypage = new InventoryPage(page);
@@ -42,5 +44,17 @@ async addProductToCart(productName: string) {
 
 async goToCart(){
     await this.cartIcon.click();
+}
+
+async sortproducts(sortOption:string){
+    await this.sortmenu.selectOption({label:sortOption});
+}
+
+async getAllProductNames(){
+    return await this.page.locator('.inventory_item_name').allInnerTexts();
+}
+
+async getAllproductPrice(){
+    return await this.page.locator('.inventory_item_price').allInnerTexts();    
 }
 }
